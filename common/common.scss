@@ -353,3 +353,14 @@ footer .footer-columns {
     padding: 0 10px;
   }
 }
+
+// Keep navbar dimensions stable when the search icon mounts on scroll after
+// the welcome banner leaves the viewport (prevents height shift and
+// horizontal CLS / logo and link compression in .d-header).
+.d-header {
+  min-height: 6rem;
+}
+
+body.welcome-banner--visible .d-header-icons:not(:has(.search-dropdown)) {
+  padding-inline-start: 41px;
+}
