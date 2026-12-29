@@ -353,3 +353,21 @@ footer .footer-columns {
     padding: 0 10px;
   }
 }
+
+// Keep navbar dimensions stable when the search icon mounts on scroll after
+// the welcome banner leaves the viewport (prevents height shift and
+// horizontal CLS / logo and link compression in .d-header).
+// Scoped above 480px to match the base theme's mobile breakpoint.
+@media only screen and (min-width: 481px) {
+  // Matches the base theme's `.d-header { height: 6rem; }` (96px).
+  .d-header {
+    min-height: 6rem;
+  }
+
+  // Reserve #search-button's outer box width from Discourse core:
+  // width (2em) + horizontal padding (2 * 0.2143em) + horizontal border (2px),
+  // ~40.86px at a 16px icon font-size (measured .panel delta: +40.844px).
+  body.welcome-banner--visible .d-header-icons:not(:has(.search-dropdown)) {
+    padding-inline-start: calc(2em + 0.4286em + 2px);
+  }
+}
